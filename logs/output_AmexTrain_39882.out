@@ -1,0 +1,775 @@
+Requirement already satisfied: pip in ./env/lib/python3.9/site-packages (25.2)
+Requirement already satisfied: wheel in ./env/lib/python3.9/site-packages (0.45.1)
+Requirement already satisfied: setuptools in ./env/lib/python3.9/site-packages (80.9.0)
+Requirement already satisfied: numpy==1.24.3 in ./env/lib/python3.9/site-packages (from -r requirements.txt (line 1)) (1.24.3)
+Requirement already satisfied: pandas==2.0.3 in ./env/lib/python3.9/site-packages (from -r requirements.txt (line 2)) (2.0.3)
+Requirement already satisfied: scikit-learn==1.3.0 in ./env/lib/python3.9/site-packages (from -r requirements.txt (line 3)) (1.3.0)
+Requirement already satisfied: scipy==1.11.1 in ./env/lib/python3.9/site-packages (from -r requirements.txt (line 4)) (1.11.1)
+Requirement already satisfied: lightgbm==4.0.0 in ./env/lib/python3.9/site-packages (from -r requirements.txt (line 5)) (4.0.0)
+Requirement already satisfied: torch==2.0.1 in ./env/lib/python3.9/site-packages (from -r requirements.txt (line 6)) (2.0.1)
+Requirement already satisfied: tqdm==4.65.0 in ./env/lib/python3.9/site-packages (from -r requirements.txt (line 7)) (4.65.0)
+Requirement already satisfied: pyarrow==12.0.1 in ./env/lib/python3.9/site-packages (from -r requirements.txt (line 8)) (12.0.1)
+Requirement already satisfied: python-dateutil>=2.8.2 in ./env/lib/python3.9/site-packages (from pandas==2.0.3->-r requirements.txt (line 2)) (2.9.0.post0)
+Requirement already satisfied: pytz>=2020.1 in ./env/lib/python3.9/site-packages (from pandas==2.0.3->-r requirements.txt (line 2)) (2025.2)
+Requirement already satisfied: tzdata>=2022.1 in ./env/lib/python3.9/site-packages (from pandas==2.0.3->-r requirements.txt (line 2)) (2025.2)
+Requirement already satisfied: joblib>=1.1.1 in ./env/lib/python3.9/site-packages (from scikit-learn==1.3.0->-r requirements.txt (line 3)) (1.5.2)
+Requirement already satisfied: threadpoolctl>=2.0.0 in ./env/lib/python3.9/site-packages (from scikit-learn==1.3.0->-r requirements.txt (line 3)) (3.6.0)
+Requirement already satisfied: filelock in ./env/lib/python3.9/site-packages (from torch==2.0.1->-r requirements.txt (line 6)) (3.19.1)
+Requirement already satisfied: typing-extensions in ./env/lib/python3.9/site-packages (from torch==2.0.1->-r requirements.txt (line 6)) (4.15.0)
+Requirement already satisfied: sympy in ./env/lib/python3.9/site-packages (from torch==2.0.1->-r requirements.txt (line 6)) (1.14.0)
+Requirement already satisfied: networkx in ./env/lib/python3.9/site-packages (from torch==2.0.1->-r requirements.txt (line 6)) (3.2.1)
+Requirement already satisfied: jinja2 in ./env/lib/python3.9/site-packages (from torch==2.0.1->-r requirements.txt (line 6)) (3.1.6)
+Requirement already satisfied: nvidia-cuda-nvrtc-cu11==11.7.99 in ./env/lib/python3.9/site-packages (from torch==2.0.1->-r requirements.txt (line 6)) (11.7.99)
+Requirement already satisfied: nvidia-cuda-runtime-cu11==11.7.99 in ./env/lib/python3.9/site-packages (from torch==2.0.1->-r requirements.txt (line 6)) (11.7.99)
+Requirement already satisfied: nvidia-cuda-cupti-cu11==11.7.101 in ./env/lib/python3.9/site-packages (from torch==2.0.1->-r requirements.txt (line 6)) (11.7.101)
+Requirement already satisfied: nvidia-cudnn-cu11==8.5.0.96 in ./env/lib/python3.9/site-packages (from torch==2.0.1->-r requirements.txt (line 6)) (8.5.0.96)
+Requirement already satisfied: nvidia-cublas-cu11==11.10.3.66 in ./env/lib/python3.9/site-packages (from torch==2.0.1->-r requirements.txt (line 6)) (11.10.3.66)
+Requirement already satisfied: nvidia-cufft-cu11==10.9.0.58 in ./env/lib/python3.9/site-packages (from torch==2.0.1->-r requirements.txt (line 6)) (10.9.0.58)
+Requirement already satisfied: nvidia-curand-cu11==10.2.10.91 in ./env/lib/python3.9/site-packages (from torch==2.0.1->-r requirements.txt (line 6)) (10.2.10.91)
+Requirement already satisfied: nvidia-cusolver-cu11==11.4.0.1 in ./env/lib/python3.9/site-packages (from torch==2.0.1->-r requirements.txt (line 6)) (11.4.0.1)
+Requirement already satisfied: nvidia-cusparse-cu11==11.7.4.91 in ./env/lib/python3.9/site-packages (from torch==2.0.1->-r requirements.txt (line 6)) (11.7.4.91)
+Requirement already satisfied: nvidia-nccl-cu11==2.14.3 in ./env/lib/python3.9/site-packages (from torch==2.0.1->-r requirements.txt (line 6)) (2.14.3)
+Requirement already satisfied: nvidia-nvtx-cu11==11.7.91 in ./env/lib/python3.9/site-packages (from torch==2.0.1->-r requirements.txt (line 6)) (11.7.91)
+Requirement already satisfied: triton==2.0.0 in ./env/lib/python3.9/site-packages (from torch==2.0.1->-r requirements.txt (line 6)) (2.0.0)
+Requirement already satisfied: setuptools in ./env/lib/python3.9/site-packages (from nvidia-cublas-cu11==11.10.3.66->torch==2.0.1->-r requirements.txt (line 6)) (80.9.0)
+Requirement already satisfied: wheel in ./env/lib/python3.9/site-packages (from nvidia-cublas-cu11==11.10.3.66->torch==2.0.1->-r requirements.txt (line 6)) (0.45.1)
+Requirement already satisfied: cmake in ./env/lib/python3.9/site-packages (from triton==2.0.0->torch==2.0.1->-r requirements.txt (line 6)) (4.1.0)
+Requirement already satisfied: lit in ./env/lib/python3.9/site-packages (from triton==2.0.0->torch==2.0.1->-r requirements.txt (line 6)) (18.1.8)
+Requirement already satisfied: six>=1.5 in ./env/lib/python3.9/site-packages (from python-dateutil>=2.8.2->pandas==2.0.3->-r requirements.txt (line 2)) (1.17.0)
+Requirement already satisfied: MarkupSafe>=2.0 in ./env/lib/python3.9/site-packages (from jinja2->torch==2.0.1->-r requirements.txt (line 6)) (3.0.3)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in ./env/lib/python3.9/site-packages (from sympy->torch==2.0.1->-r requirements.txt (line 6)) (1.3.0)
+Fri Oct 24 09:45:00 2025       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 575.57.08              Driver Version: 575.57.08      CUDA Version: 12.9     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla V100-PCIE-32GB           Off |   00000000:37:00.0 Off |                    0 |
+| N/A   72C    P0             51W /  250W |       0MiB /  32768MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+======================================================================
+  AMEX DEFAULT PREDICTION PIPELINE
+======================================================================
+
+[SKIP] Stage 1: Cached feather files already exist
+
+[SKIP] Stage 2: All feature files already cached
+
+======================================================================
+  Stage 3: Train Models and Create Submission
+======================================================================
+
+Using Python: /home/UG/luar0003/sc4000-amex/env/bin/python
+==================================================
+Loading data and features
+==================================================
+Labels: (458913, 2)
+Loading merged features from cache...
+  ✓ Loaded merged features: (1383534, 5491)
+Train features: (458913, 5492)
+Test features: (924621, 5491)
+
+Extracting arrays with memory optimization...
+  Converting to float32...
+  Extracting train arrays...
+  Extracting test arrays...
+  Freeing dataframe memory...
+
+Feature dimension: 5490
+Memory usage - X: 9.39 GB, y: 3.50 MB
+Data types - X: float32, y: int64
+
+Data validation:
+  NaN in X: 295625683
+  Inf in X: 0
+  NaN in y: 0
+
+==================================================
+Training 2 LightGBM Models for Ensemble
+==================================================
+
+==================================================
+MODEL 1: LightGBM DART (seed=42)
+==================================================
+
+Model 1 - Fold 1/5
+[100]	training's binary_logloss: 0.351898	valid_1's binary_logloss: 0.352425
+[200]	training's binary_logloss: 0.312226	valid_1's binary_logloss: 0.3132
+[300]	training's binary_logloss: 0.26692	valid_1's binary_logloss: 0.268889
+[400]	training's binary_logloss: 0.246971	valid_1's binary_logloss: 0.24979
+[500]	training's binary_logloss: 0.236327	valid_1's binary_logloss: 0.24001
+[600]	training's binary_logloss: 0.226884	valid_1's binary_logloss: 0.231668
+[700]	training's binary_logloss: 0.223242	valid_1's binary_logloss: 0.228837
+[800]	training's binary_logloss: 0.218616	valid_1's binary_logloss: 0.225289
+[900]	training's binary_logloss: 0.213464	valid_1's binary_logloss: 0.221621
+[1000]	training's binary_logloss: 0.210681	valid_1's binary_logloss: 0.22013
+[1100]	training's binary_logloss: 0.207561	valid_1's binary_logloss: 0.218519
+[1200]	training's binary_logloss: 0.20522	valid_1's binary_logloss: 0.217471
+[1300]	training's binary_logloss: 0.202458	valid_1's binary_logloss: 0.216271
+[1400]	training's binary_logloss: 0.200658	valid_1's binary_logloss: 0.21578
+[1500]	training's binary_logloss: 0.198434	valid_1's binary_logloss: 0.215063
+[1600]	training's binary_logloss: 0.196653	valid_1's binary_logloss: 0.21466
+[1700]	training's binary_logloss: 0.193819	valid_1's binary_logloss: 0.213828
+[1800]	training's binary_logloss: 0.191683	valid_1's binary_logloss: 0.213411
+[1900]	training's binary_logloss: 0.189867	valid_1's binary_logloss: 0.213128
+[2000]	training's binary_logloss: 0.188131	valid_1's binary_logloss: 0.212891
+[2100]	training's binary_logloss: 0.186018	valid_1's binary_logloss: 0.212592
+[2200]	training's binary_logloss: 0.184083	valid_1's binary_logloss: 0.212294
+[2300]	training's binary_logloss: 0.183028	valid_1's binary_logloss: 0.212307
+[2400]	training's binary_logloss: 0.181702	valid_1's binary_logloss: 0.212224
+[2500]	training's binary_logloss: 0.180066	valid_1's binary_logloss: 0.212048
+[2600]	training's binary_logloss: 0.17881	valid_1's binary_logloss: 0.211967
+[2700]	training's binary_logloss: 0.177315	valid_1's binary_logloss: 0.211835
+[2800]	training's binary_logloss: 0.175487	valid_1's binary_logloss: 0.211707
+[2900]	training's binary_logloss: 0.1735	valid_1's binary_logloss: 0.211626
+[3000]	training's binary_logloss: 0.172169	valid_1's binary_logloss: 0.211603
+[3100]	training's binary_logloss: 0.170572	valid_1's binary_logloss: 0.211542
+[3200]	training's binary_logloss: 0.168927	valid_1's binary_logloss: 0.211399
+[3300]	training's binary_logloss: 0.167907	valid_1's binary_logloss: 0.211351
+[3400]	training's binary_logloss: 0.166403	valid_1's binary_logloss: 0.211318
+[3500]	training's binary_logloss: 0.165447	valid_1's binary_logloss: 0.21129
+[3600]	training's binary_logloss: 0.164167	valid_1's binary_logloss: 0.21126
+[3700]	training's binary_logloss: 0.162746	valid_1's binary_logloss: 0.21122
+[3800]	training's binary_logloss: 0.161002	valid_1's binary_logloss: 0.21119
+[3900]	training's binary_logloss: 0.159788	valid_1's binary_logloss: 0.211183
+[4000]	training's binary_logloss: 0.158538	valid_1's binary_logloss: 0.211163
+[4100]	training's binary_logloss: 0.157248	valid_1's binary_logloss: 0.211156
+[4200]	training's binary_logloss: 0.155885	valid_1's binary_logloss: 0.211137
+[4300]	training's binary_logloss: 0.154653	valid_1's binary_logloss: 0.211121
+[4400]	training's binary_logloss: 0.153374	valid_1's binary_logloss: 0.211114
+[4500]	training's binary_logloss: 0.151995	valid_1's binary_logloss: 0.211069
+[4600]	training's binary_logloss: 0.150895	valid_1's binary_logloss: 0.211092
+[4700]	training's binary_logloss: 0.150015	valid_1's binary_logloss: 0.211122
+[4800]	training's binary_logloss: 0.148813	valid_1's binary_logloss: 0.211155
+[4900]	training's binary_logloss: 0.147226	valid_1's binary_logloss: 0.211109
+[5000]	training's binary_logloss: 0.146135	valid_1's binary_logloss: 0.211082
+[5100]	training's binary_logloss: 0.145114	valid_1's binary_logloss: 0.211066
+[5200]	training's binary_logloss: 0.14404	valid_1's binary_logloss: 0.21104
+[5300]	training's binary_logloss: 0.142896	valid_1's binary_logloss: 0.211039
+[5400]	training's binary_logloss: 0.141455	valid_1's binary_logloss: 0.211079
+[5500]	training's binary_logloss: 0.140289	valid_1's binary_logloss: 0.211085
+[5600]	training's binary_logloss: 0.138992	valid_1's binary_logloss: 0.211038
+[5700]	training's binary_logloss: 0.138031	valid_1's binary_logloss: 0.210972
+[5800]	training's binary_logloss: 0.136754	valid_1's binary_logloss: 0.211028
+[5900]	training's binary_logloss: 0.135399	valid_1's binary_logloss: 0.211045
+[6000]	training's binary_logloss: 0.134754	valid_1's binary_logloss: 0.211058
+✓ Checkpoint saved: models/lgb_fold0.txt
+Fold 1 AMEX: 0.802985
+
+Model 1 - Fold 2/5
+[100]	training's binary_logloss: 0.35226	valid_1's binary_logloss: 0.354066
+[200]	training's binary_logloss: 0.311568	valid_1's binary_logloss: 0.314025
+[300]	training's binary_logloss: 0.266419	valid_1's binary_logloss: 0.270263
+[400]	training's binary_logloss: 0.24653	valid_1's binary_logloss: 0.251548
+[500]	training's binary_logloss: 0.235764	valid_1's binary_logloss: 0.241821
+[600]	training's binary_logloss: 0.226271	valid_1's binary_logloss: 0.233875
+[700]	training's binary_logloss: 0.222591	valid_1's binary_logloss: 0.231266
+[800]	training's binary_logloss: 0.217853	valid_1's binary_logloss: 0.227709
+[900]	training's binary_logloss: 0.212626	valid_1's binary_logloss: 0.224363
+[1000]	training's binary_logloss: 0.209763	valid_1's binary_logloss: 0.222868
+[1100]	training's binary_logloss: 0.206626	valid_1's binary_logloss: 0.221393
+[1200]	training's binary_logloss: 0.204263	valid_1's binary_logloss: 0.220472
+[1300]	training's binary_logloss: 0.201423	valid_1's binary_logloss: 0.219473
+[1400]	training's binary_logloss: 0.199604	valid_1's binary_logloss: 0.219084
+[1500]	training's binary_logloss: 0.197367	valid_1's binary_logloss: 0.21843
+[1600]	training's binary_logloss: 0.195568	valid_1's binary_logloss: 0.218092
+[1700]	training's binary_logloss: 0.192749	valid_1's binary_logloss: 0.217485
+[1800]	training's binary_logloss: 0.190616	valid_1's binary_logloss: 0.217103
+[1900]	training's binary_logloss: 0.188799	valid_1's binary_logloss: 0.216913
+[2000]	training's binary_logloss: 0.187045	valid_1's binary_logloss: 0.216759
+[2100]	training's binary_logloss: 0.184865	valid_1's binary_logloss: 0.216485
+[2200]	training's binary_logloss: 0.182942	valid_1's binary_logloss: 0.216228
+[2300]	training's binary_logloss: 0.181918	valid_1's binary_logloss: 0.216245
+[2400]	training's binary_logloss: 0.180592	valid_1's binary_logloss: 0.216142
+[2500]	training's binary_logloss: 0.17894	valid_1's binary_logloss: 0.216022
+[2600]	training's binary_logloss: 0.177677	valid_1's binary_logloss: 0.215945
+[2700]	training's binary_logloss: 0.176224	valid_1's binary_logloss: 0.215913
+[2800]	training's binary_logloss: 0.174365	valid_1's binary_logloss: 0.215831
+[2900]	training's binary_logloss: 0.172394	valid_1's binary_logloss: 0.21569
+[3000]	training's binary_logloss: 0.171093	valid_1's binary_logloss: 0.215688
+[3100]	training's binary_logloss: 0.169516	valid_1's binary_logloss: 0.215657
+[3200]	training's binary_logloss: 0.167862	valid_1's binary_logloss: 0.215583
+[3300]	training's binary_logloss: 0.166833	valid_1's binary_logloss: 0.215605
+[3400]	training's binary_logloss: 0.165325	valid_1's binary_logloss: 0.215499
+[3500]	training's binary_logloss: 0.164367	valid_1's binary_logloss: 0.215488
+[3600]	training's binary_logloss: 0.163093	valid_1's binary_logloss: 0.215466
+[3700]	training's binary_logloss: 0.161651	valid_1's binary_logloss: 0.215484
+[3800]	training's binary_logloss: 0.159932	valid_1's binary_logloss: 0.21546
+[3900]	training's binary_logloss: 0.158718	valid_1's binary_logloss: 0.215454
+[4000]	training's binary_logloss: 0.157462	valid_1's binary_logloss: 0.215481
+[4100]	training's binary_logloss: 0.156178	valid_1's binary_logloss: 0.215487
+[4200]	training's binary_logloss: 0.154818	valid_1's binary_logloss: 0.215488
+[4300]	training's binary_logloss: 0.153578	valid_1's binary_logloss: 0.215495
+[4400]	training's binary_logloss: 0.152324	valid_1's binary_logloss: 0.215478
+[4500]	training's binary_logloss: 0.150954	valid_1's binary_logloss: 0.215465
+[4600]	training's binary_logloss: 0.149857	valid_1's binary_logloss: 0.215461
+[4700]	training's binary_logloss: 0.148979	valid_1's binary_logloss: 0.215473
+[4800]	training's binary_logloss: 0.147765	valid_1's binary_logloss: 0.215499
+[4900]	training's binary_logloss: 0.146159	valid_1's binary_logloss: 0.215504
+[5000]	training's binary_logloss: 0.145044	valid_1's binary_logloss: 0.215488
+[5100]	training's binary_logloss: 0.144013	valid_1's binary_logloss: 0.215471
+[5200]	training's binary_logloss: 0.142948	valid_1's binary_logloss: 0.215474
+[5300]	training's binary_logloss: 0.141806	valid_1's binary_logloss: 0.215481
+[5400]	training's binary_logloss: 0.140378	valid_1's binary_logloss: 0.215515
+[5500]	training's binary_logloss: 0.139211	valid_1's binary_logloss: 0.215505
+[5600]	training's binary_logloss: 0.137975	valid_1's binary_logloss: 0.215588
+[5700]	training's binary_logloss: 0.137025	valid_1's binary_logloss: 0.215586
+[5800]	training's binary_logloss: 0.135738	valid_1's binary_logloss: 0.21568
+[5900]	training's binary_logloss: 0.1344	valid_1's binary_logloss: 0.215693
+[6000]	training's binary_logloss: 0.133768	valid_1's binary_logloss: 0.215646
+✓ Checkpoint saved: models/lgb_fold1.txt
+Fold 2 AMEX: 0.795907
+
+Model 1 - Fold 3/5
+[100]	training's binary_logloss: 0.351431	valid_1's binary_logloss: 0.353911
+[200]	training's binary_logloss: 0.310998	valid_1's binary_logloss: 0.314172
+[300]	training's binary_logloss: 0.265705	valid_1's binary_logloss: 0.270104
+[400]	training's binary_logloss: 0.246209	valid_1's binary_logloss: 0.251818
+[500]	training's binary_logloss: 0.235762	valid_1's binary_logloss: 0.242298
+[600]	training's binary_logloss: 0.226295	valid_1's binary_logloss: 0.234114
+[700]	training's binary_logloss: 0.222643	valid_1's binary_logloss: 0.231301
+[800]	training's binary_logloss: 0.218074	valid_1's binary_logloss: 0.227928
+[900]	training's binary_logloss: 0.212956	valid_1's binary_logloss: 0.224359
+[1000]	training's binary_logloss: 0.210185	valid_1's binary_logloss: 0.222779
+[1100]	training's binary_logloss: 0.207012	valid_1's binary_logloss: 0.221091
+[1200]	training's binary_logloss: 0.204643	valid_1's binary_logloss: 0.220044
+[1300]	training's binary_logloss: 0.201846	valid_1's binary_logloss: 0.218925
+[1400]	training's binary_logloss: 0.200015	valid_1's binary_logloss: 0.218352
+[1500]	training's binary_logloss: 0.19773	valid_1's binary_logloss: 0.21769
+[1600]	training's binary_logloss: 0.195932	valid_1's binary_logloss: 0.217196
+[1700]	training's binary_logloss: 0.193103	valid_1's binary_logloss: 0.216353
+[1800]	training's binary_logloss: 0.190958	valid_1's binary_logloss: 0.21602
+[1900]	training's binary_logloss: 0.189115	valid_1's binary_logloss: 0.215705
+[2000]	training's binary_logloss: 0.187358	valid_1's binary_logloss: 0.215484
+[2100]	training's binary_logloss: 0.18521	valid_1's binary_logloss: 0.215118
+[2200]	training's binary_logloss: 0.183288	valid_1's binary_logloss: 0.214958
+[2300]	training's binary_logloss: 0.182262	valid_1's binary_logloss: 0.214977
+[2400]	training's binary_logloss: 0.180944	valid_1's binary_logloss: 0.214885
+[2500]	training's binary_logloss: 0.179277	valid_1's binary_logloss: 0.214757
+[2600]	training's binary_logloss: 0.178025	valid_1's binary_logloss: 0.214664
+[2700]	training's binary_logloss: 0.176546	valid_1's binary_logloss: 0.214586
+[2800]	training's binary_logloss: 0.174704	valid_1's binary_logloss: 0.214431
+[2900]	training's binary_logloss: 0.172709	valid_1's binary_logloss: 0.214258
+[3000]	training's binary_logloss: 0.171371	valid_1's binary_logloss: 0.214169
+[3100]	training's binary_logloss: 0.169803	valid_1's binary_logloss: 0.214117
+[3200]	training's binary_logloss: 0.168163	valid_1's binary_logloss: 0.214041
+[3300]	training's binary_logloss: 0.16715	valid_1's binary_logloss: 0.214074
+[3400]	training's binary_logloss: 0.165633	valid_1's binary_logloss: 0.214011
+[3500]	training's binary_logloss: 0.164685	valid_1's binary_logloss: 0.214009
+[3600]	training's binary_logloss: 0.163413	valid_1's binary_logloss: 0.213939
+[3700]	training's binary_logloss: 0.161988	valid_1's binary_logloss: 0.213862
+[3800]	training's binary_logloss: 0.160245	valid_1's binary_logloss: 0.213781
+[3900]	training's binary_logloss: 0.159042	valid_1's binary_logloss: 0.213755
+[4000]	training's binary_logloss: 0.157784	valid_1's binary_logloss: 0.213715
+[4100]	training's binary_logloss: 0.156462	valid_1's binary_logloss: 0.213726
+[4200]	training's binary_logloss: 0.15509	valid_1's binary_logloss: 0.213729
+[4300]	training's binary_logloss: 0.153851	valid_1's binary_logloss: 0.213666
+[4400]	training's binary_logloss: 0.152602	valid_1's binary_logloss: 0.213664
+[4500]	training's binary_logloss: 0.151222	valid_1's binary_logloss: 0.213653
+[4600]	training's binary_logloss: 0.150121	valid_1's binary_logloss: 0.213629
+[4700]	training's binary_logloss: 0.149224	valid_1's binary_logloss: 0.213637
+[4800]	training's binary_logloss: 0.14802	valid_1's binary_logloss: 0.213646
+[4900]	training's binary_logloss: 0.146418	valid_1's binary_logloss: 0.213624
+[5000]	training's binary_logloss: 0.145299	valid_1's binary_logloss: 0.213645
+[5100]	training's binary_logloss: 0.144288	valid_1's binary_logloss: 0.213669
+[5200]	training's binary_logloss: 0.143212	valid_1's binary_logloss: 0.213656
+[5300]	training's binary_logloss: 0.142059	valid_1's binary_logloss: 0.213702
+[5400]	training's binary_logloss: 0.14063	valid_1's binary_logloss: 0.213748
+[5500]	training's binary_logloss: 0.139448	valid_1's binary_logloss: 0.213738
+[5600]	training's binary_logloss: 0.138152	valid_1's binary_logloss: 0.213743
+[5700]	training's binary_logloss: 0.137226	valid_1's binary_logloss: 0.213723
+[5800]	training's binary_logloss: 0.135938	valid_1's binary_logloss: 0.21372
+[5900]	training's binary_logloss: 0.134573	valid_1's binary_logloss: 0.213748
+[6000]	training's binary_logloss: 0.133919	valid_1's binary_logloss: 0.213764
+✓ Checkpoint saved: models/lgb_fold2.txt
+Fold 3 AMEX: 0.799152
+
+Model 1 - Fold 4/5
+[100]	training's binary_logloss: 0.351145	valid_1's binary_logloss: 0.354554
+[200]	training's binary_logloss: 0.311268	valid_1's binary_logloss: 0.315483
+[300]	training's binary_logloss: 0.265643	valid_1's binary_logloss: 0.271254
+[400]	training's binary_logloss: 0.246086	valid_1's binary_logloss: 0.252771
+[500]	training's binary_logloss: 0.235585	valid_1's binary_logloss: 0.243323
+[600]	training's binary_logloss: 0.226011	valid_1's binary_logloss: 0.235112
+[700]	training's binary_logloss: 0.222344	valid_1's binary_logloss: 0.232328
+[800]	training's binary_logloss: 0.217665	valid_1's binary_logloss: 0.228903
+[900]	training's binary_logloss: 0.212537	valid_1's binary_logloss: 0.225538
+[1000]	training's binary_logloss: 0.209764	valid_1's binary_logloss: 0.224044
+[1100]	training's binary_logloss: 0.206663	valid_1's binary_logloss: 0.222427
+[1200]	training's binary_logloss: 0.204334	valid_1's binary_logloss: 0.221381
+[1300]	training's binary_logloss: 0.201584	valid_1's binary_logloss: 0.220337
+[1400]	training's binary_logloss: 0.199767	valid_1's binary_logloss: 0.219766
+[1500]	training's binary_logloss: 0.197485	valid_1's binary_logloss: 0.219018
+[1600]	training's binary_logloss: 0.195674	valid_1's binary_logloss: 0.218553
+[1700]	training's binary_logloss: 0.192799	valid_1's binary_logloss: 0.217767
+[1800]	training's binary_logloss: 0.190674	valid_1's binary_logloss: 0.217334
+[1900]	training's binary_logloss: 0.188854	valid_1's binary_logloss: 0.217058
+[2000]	training's binary_logloss: 0.187092	valid_1's binary_logloss: 0.21681
+[2100]	training's binary_logloss: 0.184966	valid_1's binary_logloss: 0.216569
+[2200]	training's binary_logloss: 0.183036	valid_1's binary_logloss: 0.216397
+[2300]	training's binary_logloss: 0.181975	valid_1's binary_logloss: 0.216355
+[2400]	training's binary_logloss: 0.180637	valid_1's binary_logloss: 0.216269
+[2500]	training's binary_logloss: 0.178988	valid_1's binary_logloss: 0.216086
+[2600]	training's binary_logloss: 0.177704	valid_1's binary_logloss: 0.215988
+[2700]	training's binary_logloss: 0.176233	valid_1's binary_logloss: 0.215856
+[2800]	training's binary_logloss: 0.174361	valid_1's binary_logloss: 0.215768
+[2900]	training's binary_logloss: 0.172377	valid_1's binary_logloss: 0.215556
+[3000]	training's binary_logloss: 0.171066	valid_1's binary_logloss: 0.215556
+[3100]	training's binary_logloss: 0.169471	valid_1's binary_logloss: 0.215416
+[3200]	training's binary_logloss: 0.1678	valid_1's binary_logloss: 0.215383
+[3300]	training's binary_logloss: 0.166775	valid_1's binary_logloss: 0.215402
+[3400]	training's binary_logloss: 0.165262	valid_1's binary_logloss: 0.215373
+[3500]	training's binary_logloss: 0.164337	valid_1's binary_logloss: 0.215368
+[3600]	training's binary_logloss: 0.163054	valid_1's binary_logloss: 0.215333
+[3700]	training's binary_logloss: 0.161643	valid_1's binary_logloss: 0.215324
+[3800]	training's binary_logloss: 0.159913	valid_1's binary_logloss: 0.215225
+[3900]	training's binary_logloss: 0.158703	valid_1's binary_logloss: 0.215237
+[4000]	training's binary_logloss: 0.157432	valid_1's binary_logloss: 0.215198
+[4100]	training's binary_logloss: 0.156131	valid_1's binary_logloss: 0.21517
+[4200]	training's binary_logloss: 0.154757	valid_1's binary_logloss: 0.215162
+[4300]	training's binary_logloss: 0.153529	valid_1's binary_logloss: 0.215166
+[4400]	training's binary_logloss: 0.152299	valid_1's binary_logloss: 0.215185
+[4500]	training's binary_logloss: 0.150921	valid_1's binary_logloss: 0.215184
+[4600]	training's binary_logloss: 0.149815	valid_1's binary_logloss: 0.215139
+[4700]	training's binary_logloss: 0.148934	valid_1's binary_logloss: 0.215219
+[4800]	training's binary_logloss: 0.147748	valid_1's binary_logloss: 0.21525
+[4900]	training's binary_logloss: 0.146155	valid_1's binary_logloss: 0.215182
+[5000]	training's binary_logloss: 0.145049	valid_1's binary_logloss: 0.215235
+[5100]	training's binary_logloss: 0.144033	valid_1's binary_logloss: 0.215242
+[5200]	training's binary_logloss: 0.142944	valid_1's binary_logloss: 0.215222
+[5300]	training's binary_logloss: 0.141795	valid_1's binary_logloss: 0.21524
+[5400]	training's binary_logloss: 0.140334	valid_1's binary_logloss: 0.21522
+[5500]	training's binary_logloss: 0.139179	valid_1's binary_logloss: 0.215254
+[5600]	training's binary_logloss: 0.137902	valid_1's binary_logloss: 0.215294
+[5700]	training's binary_logloss: 0.136984	valid_1's binary_logloss: 0.215328
+[5800]	training's binary_logloss: 0.13569	valid_1's binary_logloss: 0.215326
+[5900]	training's binary_logloss: 0.134343	valid_1's binary_logloss: 0.215376
+[6000]	training's binary_logloss: 0.133718	valid_1's binary_logloss: 0.215372
+✓ Checkpoint saved: models/lgb_fold3.txt
+Fold 4 AMEX: 0.795484
+
+Model 1 - Fold 5/5
+[100]	training's binary_logloss: 0.35165	valid_1's binary_logloss: 0.353489
+[200]	training's binary_logloss: 0.312031	valid_1's binary_logloss: 0.314386
+[300]	training's binary_logloss: 0.266697	valid_1's binary_logloss: 0.270008
+[400]	training's binary_logloss: 0.246849	valid_1's binary_logloss: 0.250955
+[500]	training's binary_logloss: 0.236111	valid_1's binary_logloss: 0.241136
+[600]	training's binary_logloss: 0.226547	valid_1's binary_logloss: 0.232772
+[700]	training's binary_logloss: 0.222968	valid_1's binary_logloss: 0.230102
+[800]	training's binary_logloss: 0.218375	valid_1's binary_logloss: 0.226562
+[900]	training's binary_logloss: 0.213221	valid_1's binary_logloss: 0.222949
+[1000]	training's binary_logloss: 0.210433	valid_1's binary_logloss: 0.221365
+[1100]	training's binary_logloss: 0.207297	valid_1's binary_logloss: 0.21962
+[1200]	training's binary_logloss: 0.204992	valid_1's binary_logloss: 0.218607
+[1300]	training's binary_logloss: 0.202159	valid_1's binary_logloss: 0.217394
+[1400]	training's binary_logloss: 0.200353	valid_1's binary_logloss: 0.216849
+[1500]	training's binary_logloss: 0.1981	valid_1's binary_logloss: 0.216064
+[1600]	training's binary_logloss: 0.196321	valid_1's binary_logloss: 0.215631
+[1700]	training's binary_logloss: 0.193515	valid_1's binary_logloss: 0.214786
+[1800]	training's binary_logloss: 0.191364	valid_1's binary_logloss: 0.214306
+[1900]	training's binary_logloss: 0.189549	valid_1's binary_logloss: 0.21407
+[2000]	training's binary_logloss: 0.187794	valid_1's binary_logloss: 0.213803
+[2100]	training's binary_logloss: 0.185656	valid_1's binary_logloss: 0.213485
+[2200]	training's binary_logloss: 0.183713	valid_1's binary_logloss: 0.213347
+[2300]	training's binary_logloss: 0.182661	valid_1's binary_logloss: 0.21332
+[2400]	training's binary_logloss: 0.181328	valid_1's binary_logloss: 0.213211
+[2500]	training's binary_logloss: 0.179691	valid_1's binary_logloss: 0.21308
+[2600]	training's binary_logloss: 0.17844	valid_1's binary_logloss: 0.212971
+[2700]	training's binary_logloss: 0.17699	valid_1's binary_logloss: 0.2128
+[2800]	training's binary_logloss: 0.175153	valid_1's binary_logloss: 0.212679
+[2900]	training's binary_logloss: 0.17319	valid_1's binary_logloss: 0.212493
+[3000]	training's binary_logloss: 0.171846	valid_1's binary_logloss: 0.212471
+[3100]	training's binary_logloss: 0.170247	valid_1's binary_logloss: 0.212405
+[3200]	training's binary_logloss: 0.16859	valid_1's binary_logloss: 0.212321
+[3300]	training's binary_logloss: 0.167578	valid_1's binary_logloss: 0.212311
+[3400]	training's binary_logloss: 0.166098	valid_1's binary_logloss: 0.21229
+[3500]	training's binary_logloss: 0.16515	valid_1's binary_logloss: 0.212309
+[3600]	training's binary_logloss: 0.163862	valid_1's binary_logloss: 0.212226
+[3700]	training's binary_logloss: 0.16243	valid_1's binary_logloss: 0.2122
+[3800]	training's binary_logloss: 0.160676	valid_1's binary_logloss: 0.212141
+[3900]	training's binary_logloss: 0.159465	valid_1's binary_logloss: 0.212146
+[4000]	training's binary_logloss: 0.158201	valid_1's binary_logloss: 0.212123
+[4100]	training's binary_logloss: 0.15691	valid_1's binary_logloss: 0.212101
+[4200]	training's binary_logloss: 0.155529	valid_1's binary_logloss: 0.212066
+[4300]	training's binary_logloss: 0.154291	valid_1's binary_logloss: 0.21207
+[4400]	training's binary_logloss: 0.153031	valid_1's binary_logloss: 0.212112
+[4500]	training's binary_logloss: 0.151627	valid_1's binary_logloss: 0.212078
+[4600]	training's binary_logloss: 0.150536	valid_1's binary_logloss: 0.21208
+[4700]	training's binary_logloss: 0.149659	valid_1's binary_logloss: 0.21211
+[4800]	training's binary_logloss: 0.148462	valid_1's binary_logloss: 0.212092
+[4900]	training's binary_logloss: 0.146873	valid_1's binary_logloss: 0.212147
+[5000]	training's binary_logloss: 0.145751	valid_1's binary_logloss: 0.212211
+[5100]	training's binary_logloss: 0.144761	valid_1's binary_logloss: 0.212244
+[5200]	training's binary_logloss: 0.143679	valid_1's binary_logloss: 0.212281
+[5300]	training's binary_logloss: 0.142531	valid_1's binary_logloss: 0.212299
+[5400]	training's binary_logloss: 0.141055	valid_1's binary_logloss: 0.212327
+[5500]	training's binary_logloss: 0.139902	valid_1's binary_logloss: 0.212325
+[5600]	training's binary_logloss: 0.138642	valid_1's binary_logloss: 0.212312
+[5700]	training's binary_logloss: 0.137695	valid_1's binary_logloss: 0.212332
+[5800]	training's binary_logloss: 0.136407	valid_1's binary_logloss: 0.212394
+[5900]	training's binary_logloss: 0.135072	valid_1's binary_logloss: 0.212385
+[6000]	training's binary_logloss: 0.134442	valid_1's binary_logloss: 0.212446
+✓ Checkpoint saved: models/lgb_fold4.txt
+Fold 5 AMEX: 0.799739
+
+MODEL 1 OOF AMEX: 0.798532
+
+==================================================
+MODEL 2: LightGBM DART (seed=123, different bagging)
+==================================================
+
+Model 2 - Fold 1/5
+[100]	training's binary_logloss: 0.346757	valid_1's binary_logloss: 0.349395
+[200]	training's binary_logloss: 0.291242	valid_1's binary_logloss: 0.295106
+[300]	training's binary_logloss: 0.26495	valid_1's binary_logloss: 0.269868
+[400]	training's binary_logloss: 0.237101	valid_1's binary_logloss: 0.243816
+[500]	training's binary_logloss: 0.223524	valid_1's binary_logloss: 0.232228
+[600]	training's binary_logloss: 0.216258	valid_1's binary_logloss: 0.226936
+[700]	training's binary_logloss: 0.214642	valid_1's binary_logloss: 0.226173
+[800]	training's binary_logloss: 0.2099	valid_1's binary_logloss: 0.223278
+[900]	training's binary_logloss: 0.206168	valid_1's binary_logloss: 0.221425
+[1000]	training's binary_logloss: 0.205049	valid_1's binary_logloss: 0.221208
+[1100]	training's binary_logloss: 0.202849	valid_1's binary_logloss: 0.220409
+[1200]	training's binary_logloss: 0.200688	valid_1's binary_logloss: 0.219696
+[1300]	training's binary_logloss: 0.198441	valid_1's binary_logloss: 0.21899
+[1400]	training's binary_logloss: 0.196758	valid_1's binary_logloss: 0.218588
+[1500]	training's binary_logloss: 0.195076	valid_1's binary_logloss: 0.218221
+[1600]	training's binary_logloss: 0.192196	valid_1's binary_logloss: 0.217483
+[1700]	training's binary_logloss: 0.190041	valid_1's binary_logloss: 0.217064
+[1800]	training's binary_logloss: 0.187906	valid_1's binary_logloss: 0.216741
+[1900]	training's binary_logloss: 0.185906	valid_1's binary_logloss: 0.216476
+[2000]	training's binary_logloss: 0.184333	valid_1's binary_logloss: 0.21631
+[2100]	training's binary_logloss: 0.182002	valid_1's binary_logloss: 0.216021
+[2200]	training's binary_logloss: 0.180384	valid_1's binary_logloss: 0.215808
+[2300]	training's binary_logloss: 0.17918	valid_1's binary_logloss: 0.215717
+[2400]	training's binary_logloss: 0.17704	valid_1's binary_logloss: 0.215517
+[2500]	training's binary_logloss: 0.175577	valid_1's binary_logloss: 0.215398
+[2600]	training's binary_logloss: 0.17429	valid_1's binary_logloss: 0.215358
+[2700]	training's binary_logloss: 0.172178	valid_1's binary_logloss: 0.215296
+[2800]	training's binary_logloss: 0.170904	valid_1's binary_logloss: 0.215275
+[2900]	training's binary_logloss: 0.169241	valid_1's binary_logloss: 0.215191
+[3000]	training's binary_logloss: 0.167784	valid_1's binary_logloss: 0.215184
+[3100]	training's binary_logloss: 0.166283	valid_1's binary_logloss: 0.215084
+[3200]	training's binary_logloss: 0.164506	valid_1's binary_logloss: 0.215064
+[3300]	training's binary_logloss: 0.163345	valid_1's binary_logloss: 0.214999
+[3400]	training's binary_logloss: 0.161939	valid_1's binary_logloss: 0.214951
+[3500]	training's binary_logloss: 0.160382	valid_1's binary_logloss: 0.214915
+[3600]	training's binary_logloss: 0.158721	valid_1's binary_logloss: 0.214915
+[3700]	training's binary_logloss: 0.157443	valid_1's binary_logloss: 0.214867
+[3800]	training's binary_logloss: 0.156154	valid_1's binary_logloss: 0.214807
+[3900]	training's binary_logloss: 0.154573	valid_1's binary_logloss: 0.214775
+[4000]	training's binary_logloss: 0.153051	valid_1's binary_logloss: 0.214771
+[4100]	training's binary_logloss: 0.151978	valid_1's binary_logloss: 0.214753
+[4200]	training's binary_logloss: 0.150338	valid_1's binary_logloss: 0.214759
+[4300]	training's binary_logloss: 0.149189	valid_1's binary_logloss: 0.214768
+[4400]	training's binary_logloss: 0.147945	valid_1's binary_logloss: 0.214798
+[4500]	training's binary_logloss: 0.146703	valid_1's binary_logloss: 0.21484
+[4600]	training's binary_logloss: 0.145801	valid_1's binary_logloss: 0.214843
+[4700]	training's binary_logloss: 0.144338	valid_1's binary_logloss: 0.214891
+[4800]	training's binary_logloss: 0.143389	valid_1's binary_logloss: 0.214886
+[4900]	training's binary_logloss: 0.142198	valid_1's binary_logloss: 0.214922
+[5000]	training's binary_logloss: 0.141027	valid_1's binary_logloss: 0.214946
+[5100]	training's binary_logloss: 0.139897	valid_1's binary_logloss: 0.214961
+[5200]	training's binary_logloss: 0.139073	valid_1's binary_logloss: 0.214951
+[5300]	training's binary_logloss: 0.138054	valid_1's binary_logloss: 0.214995
+[5400]	training's binary_logloss: 0.136707	valid_1's binary_logloss: 0.21502
+[5500]	training's binary_logloss: 0.135599	valid_1's binary_logloss: 0.215023
+[5600]	training's binary_logloss: 0.134384	valid_1's binary_logloss: 0.215055
+[5700]	training's binary_logloss: 0.133104	valid_1's binary_logloss: 0.215084
+[5800]	training's binary_logloss: 0.132299	valid_1's binary_logloss: 0.215094
+[5900]	training's binary_logloss: 0.131511	valid_1's binary_logloss: 0.21507
+[6000]	training's binary_logloss: 0.130562	valid_1's binary_logloss: 0.215094
+✓ Checkpoint saved: models/lgb2_fold0.txt
+Fold 1 AMEX: 0.797205
+
+Model 2 - Fold 2/5
+[100]	training's binary_logloss: 0.346316	valid_1's binary_logloss: 0.348799
+[200]	training's binary_logloss: 0.291094	valid_1's binary_logloss: 0.294473
+[300]	training's binary_logloss: 0.264706	valid_1's binary_logloss: 0.268766
+[400]	training's binary_logloss: 0.23676	valid_1's binary_logloss: 0.242221
+[500]	training's binary_logloss: 0.223542	valid_1's binary_logloss: 0.23059
+[600]	training's binary_logloss: 0.216477	valid_1's binary_logloss: 0.225249
+[700]	training's binary_logloss: 0.214953	valid_1's binary_logloss: 0.22467
+[800]	training's binary_logloss: 0.210274	valid_1's binary_logloss: 0.221694
+[900]	training's binary_logloss: 0.206493	valid_1's binary_logloss: 0.219685
+[1000]	training's binary_logloss: 0.205374	valid_1's binary_logloss: 0.219453
+[1100]	training's binary_logloss: 0.203189	valid_1's binary_logloss: 0.218555
+[1200]	training's binary_logloss: 0.201024	valid_1's binary_logloss: 0.217639
+[1300]	training's binary_logloss: 0.198745	valid_1's binary_logloss: 0.216911
+[1400]	training's binary_logloss: 0.197069	valid_1's binary_logloss: 0.216557
+[1500]	training's binary_logloss: 0.19545	valid_1's binary_logloss: 0.216198
+[1600]	training's binary_logloss: 0.192535	valid_1's binary_logloss: 0.215407
+[1700]	training's binary_logloss: 0.190394	valid_1's binary_logloss: 0.215123
+[1800]	training's binary_logloss: 0.18822	valid_1's binary_logloss: 0.214684
+[1900]	training's binary_logloss: 0.186235	valid_1's binary_logloss: 0.21444
+[2000]	training's binary_logloss: 0.184665	valid_1's binary_logloss: 0.21422
+[2100]	training's binary_logloss: 0.182352	valid_1's binary_logloss: 0.213836
+[2200]	training's binary_logloss: 0.180723	valid_1's binary_logloss: 0.213726
+[2300]	training's binary_logloss: 0.179526	valid_1's binary_logloss: 0.21371
+[2400]	training's binary_logloss: 0.177354	valid_1's binary_logloss: 0.213513
+[2500]	training's binary_logloss: 0.175914	valid_1's binary_logloss: 0.21349
+[2600]	training's binary_logloss: 0.17463	valid_1's binary_logloss: 0.213413
+[2700]	training's binary_logloss: 0.172481	valid_1's binary_logloss: 0.213223
+[2800]	training's binary_logloss: 0.171219	valid_1's binary_logloss: 0.213227
+[2900]	training's binary_logloss: 0.169558	valid_1's binary_logloss: 0.213181
+[3000]	training's binary_logloss: 0.168117	valid_1's binary_logloss: 0.213133
+[3100]	training's binary_logloss: 0.166638	valid_1's binary_logloss: 0.213099
+[3200]	training's binary_logloss: 0.164879	valid_1's binary_logloss: 0.213009
+[3300]	training's binary_logloss: 0.163721	valid_1's binary_logloss: 0.212976
+[3400]	training's binary_logloss: 0.162297	valid_1's binary_logloss: 0.212903
+[3500]	training's binary_logloss: 0.160762	valid_1's binary_logloss: 0.212866
+[3600]	training's binary_logloss: 0.159096	valid_1's binary_logloss: 0.212831
+[3700]	training's binary_logloss: 0.157809	valid_1's binary_logloss: 0.212741
+[3800]	training's binary_logloss: 0.156527	valid_1's binary_logloss: 0.212729
+[3900]	training's binary_logloss: 0.154946	valid_1's binary_logloss: 0.212749
+[4000]	training's binary_logloss: 0.153457	valid_1's binary_logloss: 0.212757
+[4100]	training's binary_logloss: 0.152397	valid_1's binary_logloss: 0.212781
+[4200]	training's binary_logloss: 0.150794	valid_1's binary_logloss: 0.212709
+[4300]	training's binary_logloss: 0.149625	valid_1's binary_logloss: 0.212616
+[4400]	training's binary_logloss: 0.148396	valid_1's binary_logloss: 0.212655
+[4500]	training's binary_logloss: 0.147191	valid_1's binary_logloss: 0.212635
+[4600]	training's binary_logloss: 0.146276	valid_1's binary_logloss: 0.21263
+[4700]	training's binary_logloss: 0.144825	valid_1's binary_logloss: 0.212566
+[4800]	training's binary_logloss: 0.143892	valid_1's binary_logloss: 0.212562
+[4900]	training's binary_logloss: 0.142693	valid_1's binary_logloss: 0.212556
+[5000]	training's binary_logloss: 0.14154	valid_1's binary_logloss: 0.212604
+[5100]	training's binary_logloss: 0.140415	valid_1's binary_logloss: 0.212601
+[5200]	training's binary_logloss: 0.139591	valid_1's binary_logloss: 0.212601
+[5300]	training's binary_logloss: 0.138562	valid_1's binary_logloss: 0.212633
+[5400]	training's binary_logloss: 0.137211	valid_1's binary_logloss: 0.212684
+[5500]	training's binary_logloss: 0.136141	valid_1's binary_logloss: 0.212747
+[5600]	training's binary_logloss: 0.13492	valid_1's binary_logloss: 0.21271
+[5700]	training's binary_logloss: 0.133659	valid_1's binary_logloss: 0.212758
+[5800]	training's binary_logloss: 0.132852	valid_1's binary_logloss: 0.212772
+[5900]	training's binary_logloss: 0.132044	valid_1's binary_logloss: 0.212751
+[6000]	training's binary_logloss: 0.131093	valid_1's binary_logloss: 0.212776
+✓ Checkpoint saved: models/lgb2_fold1.txt
+Fold 2 AMEX: 0.798070
+
+Model 2 - Fold 3/5
+[100]	training's binary_logloss: 0.3468	valid_1's binary_logloss: 0.348042
+[200]	training's binary_logloss: 0.291617	valid_1's binary_logloss: 0.293784
+[300]	training's binary_logloss: 0.264966	valid_1's binary_logloss: 0.267922
+[400]	training's binary_logloss: 0.23678	valid_1's binary_logloss: 0.241554
+[500]	training's binary_logloss: 0.223526	valid_1's binary_logloss: 0.230197
+[600]	training's binary_logloss: 0.216379	valid_1's binary_logloss: 0.224974
+[700]	training's binary_logloss: 0.214822	valid_1's binary_logloss: 0.224344
+[800]	training's binary_logloss: 0.210073	valid_1's binary_logloss: 0.221626
+[900]	training's binary_logloss: 0.206315	valid_1's binary_logloss: 0.219784
+[1000]	training's binary_logloss: 0.205173	valid_1's binary_logloss: 0.219614
+[1100]	training's binary_logloss: 0.203043	valid_1's binary_logloss: 0.218823
+[1200]	training's binary_logloss: 0.200833	valid_1's binary_logloss: 0.218085
+[1300]	training's binary_logloss: 0.198573	valid_1's binary_logloss: 0.217394
+[1400]	training's binary_logloss: 0.196888	valid_1's binary_logloss: 0.216983
+[1500]	training's binary_logloss: 0.195297	valid_1's binary_logloss: 0.216681
+[1600]	training's binary_logloss: 0.192389	valid_1's binary_logloss: 0.215914
+[1700]	training's binary_logloss: 0.19023	valid_1's binary_logloss: 0.2155
+[1800]	training's binary_logloss: 0.188123	valid_1's binary_logloss: 0.2152
+[1900]	training's binary_logloss: 0.186158	valid_1's binary_logloss: 0.214976
+[2000]	training's binary_logloss: 0.184557	valid_1's binary_logloss: 0.214748
+[2100]	training's binary_logloss: 0.182255	valid_1's binary_logloss: 0.214444
+[2200]	training's binary_logloss: 0.18061	valid_1's binary_logloss: 0.214304
+[2300]	training's binary_logloss: 0.1794	valid_1's binary_logloss: 0.214289
+[2400]	training's binary_logloss: 0.177264	valid_1's binary_logloss: 0.214106
+[2500]	training's binary_logloss: 0.175812	valid_1's binary_logloss: 0.214056
+[2600]	training's binary_logloss: 0.174508	valid_1's binary_logloss: 0.21397
+[2700]	training's binary_logloss: 0.172403	valid_1's binary_logloss: 0.213833
+[2800]	training's binary_logloss: 0.171139	valid_1's binary_logloss: 0.213842
+[2900]	training's binary_logloss: 0.169466	valid_1's binary_logloss: 0.213682
+[3000]	training's binary_logloss: 0.16804	valid_1's binary_logloss: 0.213578
+[3100]	training's binary_logloss: 0.166559	valid_1's binary_logloss: 0.213497
+[3200]	training's binary_logloss: 0.164792	valid_1's binary_logloss: 0.213454
+[3300]	training's binary_logloss: 0.163643	valid_1's binary_logloss: 0.213427
+[3400]	training's binary_logloss: 0.162211	valid_1's binary_logloss: 0.213433
+[3500]	training's binary_logloss: 0.160676	valid_1's binary_logloss: 0.213383
+[3600]	training's binary_logloss: 0.159053	valid_1's binary_logloss: 0.213354
+[3700]	training's binary_logloss: 0.157764	valid_1's binary_logloss: 0.213322
+[3800]	training's binary_logloss: 0.156476	valid_1's binary_logloss: 0.213303
+[3900]	training's binary_logloss: 0.154859	valid_1's binary_logloss: 0.213304
+[4000]	training's binary_logloss: 0.153361	valid_1's binary_logloss: 0.213272
+[4100]	training's binary_logloss: 0.152289	valid_1's binary_logloss: 0.21324
+[4200]	training's binary_logloss: 0.150668	valid_1's binary_logloss: 0.213251
+[4300]	training's binary_logloss: 0.149496	valid_1's binary_logloss: 0.213262
+[4400]	training's binary_logloss: 0.148256	valid_1's binary_logloss: 0.213289
+[4500]	training's binary_logloss: 0.147051	valid_1's binary_logloss: 0.213342
+[4600]	training's binary_logloss: 0.146136	valid_1's binary_logloss: 0.213384
+[4700]	training's binary_logloss: 0.144698	valid_1's binary_logloss: 0.213439
+[4800]	training's binary_logloss: 0.143743	valid_1's binary_logloss: 0.213406
+[4900]	training's binary_logloss: 0.142539	valid_1's binary_logloss: 0.213407
+[5000]	training's binary_logloss: 0.141362	valid_1's binary_logloss: 0.213399
+[5100]	training's binary_logloss: 0.140232	valid_1's binary_logloss: 0.213361
+[5200]	training's binary_logloss: 0.139416	valid_1's binary_logloss: 0.213385
+[5300]	training's binary_logloss: 0.13841	valid_1's binary_logloss: 0.213379
+[5400]	training's binary_logloss: 0.137056	valid_1's binary_logloss: 0.213396
+[5500]	training's binary_logloss: 0.135971	valid_1's binary_logloss: 0.213361
+[5600]	training's binary_logloss: 0.134738	valid_1's binary_logloss: 0.213346
+[5700]	training's binary_logloss: 0.133487	valid_1's binary_logloss: 0.213332
+[5800]	training's binary_logloss: 0.132664	valid_1's binary_logloss: 0.213352
+[5900]	training's binary_logloss: 0.131866	valid_1's binary_logloss: 0.21335
+[6000]	training's binary_logloss: 0.130917	valid_1's binary_logloss: 0.213339
+✓ Checkpoint saved: models/lgb2_fold2.txt
+Fold 3 AMEX: 0.796926
+
+Model 2 - Fold 4/5
+[100]	training's binary_logloss: 0.346186	valid_1's binary_logloss: 0.349156
+[200]	training's binary_logloss: 0.290716	valid_1's binary_logloss: 0.295059
+[300]	training's binary_logloss: 0.264323	valid_1's binary_logloss: 0.269745
+[400]	training's binary_logloss: 0.236533	valid_1's binary_logloss: 0.243874
+[500]	training's binary_logloss: 0.223131	valid_1's binary_logloss: 0.232519
+[600]	training's binary_logloss: 0.215942	valid_1's binary_logloss: 0.227322
+[700]	training's binary_logloss: 0.2144	valid_1's binary_logloss: 0.226664
+[800]	training's binary_logloss: 0.209605	valid_1's binary_logloss: 0.223787
+[900]	training's binary_logloss: 0.205918	valid_1's binary_logloss: 0.221973
+[1000]	training's binary_logloss: 0.204798	valid_1's binary_logloss: 0.221737
+[1100]	training's binary_logloss: 0.202649	valid_1's binary_logloss: 0.220913
+[1200]	training's binary_logloss: 0.20046	valid_1's binary_logloss: 0.220149
+[1300]	training's binary_logloss: 0.198213	valid_1's binary_logloss: 0.219433
+[1400]	training's binary_logloss: 0.196526	valid_1's binary_logloss: 0.219008
+[1500]	training's binary_logloss: 0.194883	valid_1's binary_logloss: 0.218689
+[1600]	training's binary_logloss: 0.19201	valid_1's binary_logloss: 0.217924
+[1700]	training's binary_logloss: 0.189884	valid_1's binary_logloss: 0.217507
+[1800]	training's binary_logloss: 0.187753	valid_1's binary_logloss: 0.217139
+[1900]	training's binary_logloss: 0.185784	valid_1's binary_logloss: 0.216844
+[2000]	training's binary_logloss: 0.184207	valid_1's binary_logloss: 0.216694
+[2100]	training's binary_logloss: 0.181848	valid_1's binary_logloss: 0.216397
+[2200]	training's binary_logloss: 0.180217	valid_1's binary_logloss: 0.216239
+[2300]	training's binary_logloss: 0.179031	valid_1's binary_logloss: 0.216142
+[2400]	training's binary_logloss: 0.176882	valid_1's binary_logloss: 0.215952
+[2500]	training's binary_logloss: 0.175412	valid_1's binary_logloss: 0.215856
+[2600]	training's binary_logloss: 0.174114	valid_1's binary_logloss: 0.215783
+[2700]	training's binary_logloss: 0.172001	valid_1's binary_logloss: 0.215607
+[2800]	training's binary_logloss: 0.170731	valid_1's binary_logloss: 0.215574
+[2900]	training's binary_logloss: 0.169064	valid_1's binary_logloss: 0.215496
+[3000]	training's binary_logloss: 0.167624	valid_1's binary_logloss: 0.215447
+[3100]	training's binary_logloss: 0.166138	valid_1's binary_logloss: 0.21536
+[3200]	training's binary_logloss: 0.164375	valid_1's binary_logloss: 0.215304
+[3300]	training's binary_logloss: 0.163237	valid_1's binary_logloss: 0.215284
+[3400]	training's binary_logloss: 0.161819	valid_1's binary_logloss: 0.215255
+[3500]	training's binary_logloss: 0.160279	valid_1's binary_logloss: 0.215244
+[3600]	training's binary_logloss: 0.158619	valid_1's binary_logloss: 0.215171
+[3700]	training's binary_logloss: 0.157368	valid_1's binary_logloss: 0.215125
+[3800]	training's binary_logloss: 0.156057	valid_1's binary_logloss: 0.215088
+[3900]	training's binary_logloss: 0.154454	valid_1's binary_logloss: 0.215006
+[4000]	training's binary_logloss: 0.152961	valid_1's binary_logloss: 0.21496
+[4100]	training's binary_logloss: 0.151919	valid_1's binary_logloss: 0.214929
+[4200]	training's binary_logloss: 0.150315	valid_1's binary_logloss: 0.214903
+[4300]	training's binary_logloss: 0.149157	valid_1's binary_logloss: 0.214889
+[4400]	training's binary_logloss: 0.147916	valid_1's binary_logloss: 0.214908
+[4500]	training's binary_logloss: 0.146683	valid_1's binary_logloss: 0.214865
+[4600]	training's binary_logloss: 0.145791	valid_1's binary_logloss: 0.214857
+[4700]	training's binary_logloss: 0.144315	valid_1's binary_logloss: 0.214856
+[4800]	training's binary_logloss: 0.143366	valid_1's binary_logloss: 0.214851
+[4900]	training's binary_logloss: 0.142176	valid_1's binary_logloss: 0.214848
+[5000]	training's binary_logloss: 0.140998	valid_1's binary_logloss: 0.214854
+[5100]	training's binary_logloss: 0.13986	valid_1's binary_logloss: 0.21489
+[5200]	training's binary_logloss: 0.13902	valid_1's binary_logloss: 0.214883
+[5300]	training's binary_logloss: 0.138032	valid_1's binary_logloss: 0.214965
+[5400]	training's binary_logloss: 0.136668	valid_1's binary_logloss: 0.214996
+[5500]	training's binary_logloss: 0.135582	valid_1's binary_logloss: 0.21495
+[5600]	training's binary_logloss: 0.134362	valid_1's binary_logloss: 0.214991
+[5700]	training's binary_logloss: 0.13311	valid_1's binary_logloss: 0.214968
+[5800]	training's binary_logloss: 0.132307	valid_1's binary_logloss: 0.214925
+[5900]	training's binary_logloss: 0.131526	valid_1's binary_logloss: 0.21491
+[6000]	training's binary_logloss: 0.130566	valid_1's binary_logloss: 0.214944
+✓ Checkpoint saved: models/lgb2_fold3.txt
+Fold 4 AMEX: 0.797892
+
+Model 2 - Fold 5/5
+[100]	training's binary_logloss: 0.34676	valid_1's binary_logloss: 0.347596
+[200]	training's binary_logloss: 0.291515	valid_1's binary_logloss: 0.293046
+[300]	training's binary_logloss: 0.265013	valid_1's binary_logloss: 0.267223
+[400]	training's binary_logloss: 0.237132	valid_1's binary_logloss: 0.240812
+[500]	training's binary_logloss: 0.223934	valid_1's binary_logloss: 0.229314
+[600]	training's binary_logloss: 0.216816	valid_1's binary_logloss: 0.223839
+[700]	training's binary_logloss: 0.215282	valid_1's binary_logloss: 0.223278
+[800]	training's binary_logloss: 0.210652	valid_1's binary_logloss: 0.220351
+[900]	training's binary_logloss: 0.206903	valid_1's binary_logloss: 0.218367
+[1000]	training's binary_logloss: 0.205785	valid_1's binary_logloss: 0.218105
+[1100]	training's binary_logloss: 0.203647	valid_1's binary_logloss: 0.217178
+[1200]	training's binary_logloss: 0.201457	valid_1's binary_logloss: 0.216427
+[1300]	training's binary_logloss: 0.199213	valid_1's binary_logloss: 0.215626
+[1400]	training's binary_logloss: 0.197537	valid_1's binary_logloss: 0.21524
+[1500]	training's binary_logloss: 0.195909	valid_1's binary_logloss: 0.214834
+[1600]	training's binary_logloss: 0.19299	valid_1's binary_logloss: 0.214011
+[1700]	training's binary_logloss: 0.190857	valid_1's binary_logloss: 0.213516
+[1800]	training's binary_logloss: 0.188702	valid_1's binary_logloss: 0.213144
+[1900]	training's binary_logloss: 0.186759	valid_1's binary_logloss: 0.212928
+[2000]	training's binary_logloss: 0.185189	valid_1's binary_logloss: 0.212725
+[2100]	training's binary_logloss: 0.182862	valid_1's binary_logloss: 0.212351
+[2200]	training's binary_logloss: 0.181238	valid_1's binary_logloss: 0.212273
+[2300]	training's binary_logloss: 0.180042	valid_1's binary_logloss: 0.212251
+[2400]	training's binary_logloss: 0.177905	valid_1's binary_logloss: 0.211975
+[2500]	training's binary_logloss: 0.17646	valid_1's binary_logloss: 0.211896
+[2600]	training's binary_logloss: 0.17517	valid_1's binary_logloss: 0.211833
+[2700]	training's binary_logloss: 0.173036	valid_1's binary_logloss: 0.211656
+[2800]	training's binary_logloss: 0.171788	valid_1's binary_logloss: 0.211623
+[2900]	training's binary_logloss: 0.170136	valid_1's binary_logloss: 0.211491
+[3000]	training's binary_logloss: 0.168701	valid_1's binary_logloss: 0.211415
+[3100]	training's binary_logloss: 0.167213	valid_1's binary_logloss: 0.211354
+[3200]	training's binary_logloss: 0.165452	valid_1's binary_logloss: 0.211233
+[3300]	training's binary_logloss: 0.164296	valid_1's binary_logloss: 0.211244
+[3400]	training's binary_logloss: 0.162852	valid_1's binary_logloss: 0.211214
+[3500]	training's binary_logloss: 0.161325	valid_1's binary_logloss: 0.211143
+[3600]	training's binary_logloss: 0.159686	valid_1's binary_logloss: 0.21109
+[3700]	training's binary_logloss: 0.158401	valid_1's binary_logloss: 0.211037
+[3800]	training's binary_logloss: 0.157107	valid_1's binary_logloss: 0.210961
+[3900]	training's binary_logloss: 0.155466	valid_1's binary_logloss: 0.210905
+[4000]	training's binary_logloss: 0.153961	valid_1's binary_logloss: 0.210867
+[4100]	training's binary_logloss: 0.152897	valid_1's binary_logloss: 0.210915
+[4200]	training's binary_logloss: 0.15126	valid_1's binary_logloss: 0.210924
+[4300]	training's binary_logloss: 0.150097	valid_1's binary_logloss: 0.21094
+[4400]	training's binary_logloss: 0.14888	valid_1's binary_logloss: 0.210898
+[4500]	training's binary_logloss: 0.147656	valid_1's binary_logloss: 0.210906
+[4600]	training's binary_logloss: 0.146762	valid_1's binary_logloss: 0.210927
+[4700]	training's binary_logloss: 0.145314	valid_1's binary_logloss: 0.210953
+[4800]	training's binary_logloss: 0.144381	valid_1's binary_logloss: 0.210978
+[4900]	training's binary_logloss: 0.143186	valid_1's binary_logloss: 0.210962
+[5000]	training's binary_logloss: 0.142009	valid_1's binary_logloss: 0.21092
+[5100]	training's binary_logloss: 0.140887	valid_1's binary_logloss: 0.210886
+[5200]	training's binary_logloss: 0.140052	valid_1's binary_logloss: 0.210936
+[5300]	training's binary_logloss: 0.139051	valid_1's binary_logloss: 0.210949
+[5400]	training's binary_logloss: 0.137716	valid_1's binary_logloss: 0.210926
+[5500]	training's binary_logloss: 0.136622	valid_1's binary_logloss: 0.21093
+[5600]	training's binary_logloss: 0.135424	valid_1's binary_logloss: 0.210921
+[5700]	training's binary_logloss: 0.134169	valid_1's binary_logloss: 0.210906
+[5800]	training's binary_logloss: 0.133359	valid_1's binary_logloss: 0.210945
+[5900]	training's binary_logloss: 0.132568	valid_1's binary_logloss: 0.210952
+[6000]	training's binary_logloss: 0.131633	valid_1's binary_logloss: 0.210941
+✓ Checkpoint saved: models/lgb2_fold4.txt
+Fold 5 AMEX: 0.801663
+
+MODEL 2 OOF AMEX: 0.798382
+
+==================================================
+ENSEMBLE: Combining Model 1 + Model 2
+==================================================
+ENSEMBLE OOF AMEX: 0.799763
+Weights: Model1=0.45, Model2=0.55
+LightGBM models saved to models/lgb_all_folds.pkl
+Individual fold checkpoints already saved during training
+
+==================================================
+Creating submission
+==================================================
+Submission saved to submission.csv
+
+Training complete!
+
+[SUCCESS] Stage 3: Train Models and Create Submission completed!
+
+======================================================================
+  PIPELINE COMPLETE!
+======================================================================
+
+Submission file: submission.csv
