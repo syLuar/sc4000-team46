@@ -1,6 +1,6 @@
-# SC4000 Team 46 - Amex top 10% solution
+# SC4000 Team 46 AMEX Default Prediction - Top 10% Solution
 
-Our project achieved a score of 0.79991, which is tied with #402 to #475 on the leaderboard with 4,876 participants. We discuss our project briefly below, and in depth in our report!
+We achieved a public score of 0.79991, which is the same as ranks #402 to #475 (out of 4,786 participants). Simple instructions to replicate our training are below. We also explain the architecture briefly here and in depth in our report.
 
 ## Setup & Running
 
@@ -14,17 +14,11 @@ kaggle competitions download -c amex-default-prediction
 
 Ensure the downloaded files are placed in a `data/` directory in your project root.
 
-### 2. Download cached features (cache.zip)
+### 2. Transfer Files to NTU GPU Cluster
 
-Download and place cache.zip in your working directory
+### 3. Unzip the zipfile on the Cluster
 
-### 3. Transfer Files to NTU GPU Cluster
-
-Transfer all project files to the NTU GPU cluster using WinSCP, FileZilla, etc.
-
-### 4. Unzip dataset into /data, cached features into /cache
-
-### 5. Run the Pipeline
+### 4. Run the Pipeline
 
 Submit the job using SLURM:
 
@@ -38,7 +32,7 @@ The pipeline will automatically:
 - Train LightGBM models with 5-fold cross-validation
 - Generate `submission.csv`
 
-### 6. Expected Output
+### 5. Expected Output
 
 After successful completion, you'll find:
 - **`submission.csv`** - Your final predictions (should match the one in the root directory)
